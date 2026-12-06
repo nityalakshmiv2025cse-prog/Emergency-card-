@@ -1,0 +1,7 @@
+/* Real-world card size is 85.6 x 54 mm (same as a bank card). */
+@page { size: auto; margin: 10mm; }
+body { background: #fff; }
+.screen-only { display: none !important; }
+#print-area { display: flex !important; flex-wrap: wrap; width: 172mm; }
+#print-area img { width: 85.6mm; height: 54mm; border: 0.2mm dashed #555; break-inside: avoid; }
+#print-area p { width: 100%; font-size: 9pt; }

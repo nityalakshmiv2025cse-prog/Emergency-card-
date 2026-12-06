@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emergency ID Card Maker</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="print.css" media="print">
+</head>
+<body>
+  <header class="screen-only">
+    <h1>Emergency ID Card Maker</h1>
+    <p>Fill this in once, so someone can help you even when you can't speak. Nothing you type leaves this device.</p>
+  </header>
+
+  <main class="screen-only">
+    <section class="panel">
+      <nav class="steps">
+        <button type="button" data-step="0">1. About you</button>
+        <button type="button" data-step="1">2. Medical</button>
+        <button type="button" data-step="2">3. Contacts</button>
+      </nav>
+
+      <form id="form" autocomplete="off">
+        <fieldset>
+          <legend>Who are you?</legend>
+          <label>Full name <input name="name" maxlength="40"></label>
+          <label>Date of birth <input name="dob" type="date"></label>
+          <label>Blood type
+            <select name="blood">
+              <option value="">Choose…</option>
+              <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+              <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+              <option>Unknown</option>
+            </select>
+          </label>
+          <label>Second language on the card
+            <select name="lang">
+              <option value="">English only</option>
+              <option value="ta">Tamil</option>
+              <option value="hi">Hindi</option>
+              <option value="es">Spanish</option>
+              <option value="fr">French</option>
+            </select>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>What should a medic know?</legend>
+          <label>Severe allergies
+            <textarea name="allergies" rows="2" maxlength="160" placeholder="e.g. Penicillin, Peanuts"></textarea>
+          </label>
+          <div class="chips" data-target="allergies">
+            <button type="button">Penicillin</button><button type="button">Peanuts</button>
+            <button type="button">Latex</button><button type="button">Bee stings</button>
+            <button type="button">Shellfish</button><button type="button">No known allergies</button>
+          </div>
+          <label>Medical conditions
+            <textarea name="conditions" rows="2" maxlength="160" placeholder="e.g. Asthma, Type 1 diabetes"></textarea>
+          </label>
+          <label>Current medicines (with dose)
+            <textarea name="meds" rows="2" maxlength="160"></textarea>
+          </label>
+          <label>Anything else
+            <textarea name="notes" rows="2" maxlength="120" placeholder="e.g. Inhaler is in my bag"></textarea>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Who should they call?</legend>
+          <label>Contact 1 name and relation <input name="c1name" maxlength="40" placeholder="Priya (sister)"></label>
+          <label>Contact 1 phone <input name="c1phone" type="tel" maxlength="20" placeholder="Include country code"></label>
+          <label>Contact 2 name and relation <input name="c2name" maxlength="40"></label>
+          <label>Contact 2 phone <input name="c2phone" type="tel" maxlength="20"></label>
+        </fieldset>
+      </form>
+
+      <div class="row">
+        <button type="button" id="back">Back</button>
+        <button type="button" id="next" class="primary">Next</button>
+      </div>
+
+      <label class="check"><input type="checkbox" id="remember"> Remember my details on this device (don't tick on a shared computer)</label>
+      <button type="button" id="clear" class="link">Erase everything</button>
+    </section>
+
+    <section class="panel">
+      <h2>Live preview</h2>
+      <div id="helper" aria-live="polite"></div>
+      <h3>Wallet card: front and back</h3>
+      <canvas id="front" width="1011" height="638"></canvas>
+      <canvas id="back-card" width="1011" height="638"></canvas>
+      <div class="row">
+        <button type="button" id="print" class="primary export">Print wallet card</button>
+        <button type="button" id="save-card" class="export">Save card images</button>
+      </div>
+      <h3>Lock-screen wallpaper</h3>
+      <canvas id="wallpaper" width="1080" height="2340"></canvas>
+      <div class="row">
+        <button type="button" id="save-wall" class="primary export">Save wallpaper</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="print-area">
+    <img id="print-front" alt="Card front">
+    <img id="print-back" alt="Card back">
+    <p>Print at 100% scale. Cut around both halves together, then fold on the middle line.</p>
+  </div>
+
+  <script src="card-renderer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
